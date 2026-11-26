@@ -1,0 +1,468 @@
+<!doctype html>
+<html class="not-ready lg:text-base" lang="jp">
+  <head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <!-- Title -->
+  <title>
+    カレー粉で作るチキンビリヤニ - Powell Blog
+  </title>
+
+  <!-- Meta -->
+  <meta name="theme-color" />
+
+  <!-- Author -->
+  
+  <meta name="description" content="カレー粉で作るチキンビリヤニ" />
+  <meta name="author" content="カレー粉で作るチキンビリヤニ" />
+  
+
+  <!-- CSS & JS -->
+  <link rel="preload stylesheet" as="style" href="https://blog.pwll.dev/main.css" />
+  <style>
+    :root {
+      --bg: #f4f4f5;
+      --bg-dark: #18181b;
+      --header: #e4e4e7;
+      --header-dark: #27272a;
+    }
+  </style>
+
+  
+
+  <!-- Dark Icon -->
+  <link rel="preload" as="image" href="https://blog.pwll.dev/icons/theme.svg" />
+
+  <!-- Math -->
+  
+  <!---->
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.css"
+  integrity="sha384-3UiQGuEI4TTMaFmGIZumfRPtfKQ3trwQE2JgosJxCnGmQpL/lJdjpcHkaaFwHlcI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js"
+  integrity="sha384-G0zcxDFp5LWZtDuRMnBkk3EphCK1lhEf4UEyEM693ka574TZGwo4IWwS6QLzM/2t"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/contrib/auto-render.min.js"
+  integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05"
+  crossorigin="anonymous"
+></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () =>
+    renderMathInElement(document.body, {
+      // customised options
+      // • auto-render specific keys, e.g.:
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+      ],
+      // • rendering keys, e.g.:
+      throwOnError: false,
+    }),
+  );
+</script>
+
+  <!---->
+  
+  <!---->
+
+  <!-- Mermaid -->
+  
+  <!---->
+  <script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+
+  const initMermaid = (isDark) => {
+    mermaid.initialize({
+      theme: isDark ? "dark" : "default",
+      startOnLoad: false,
+    });
+    mermaid.run();
+  };
+
+  // Add data-mermaid-code attribute on all mermaid block.
+  document.querySelectorAll(".mermaid").forEach((element) => {
+    element.setAttribute("data-mermaid-code", element.innerHTML);
+  });
+
+  // Re-render mermaid when theme changed.
+  document.body.addEventListener("set-theme", (e) => {
+    document.querySelectorAll(".mermaid").forEach((element) => {
+      const mermaidCode = element.getAttribute("data-mermaid-code");
+      if (mermaidCode != null) {
+        element.removeAttribute("data-processed");
+        element.innerHTML = mermaidCode;
+      }
+    });
+    initMermaid(e.detail == "dark");
+  });
+
+  // The es module script will load defer, so the localStorage should already be set by script in header.
+  // If this script is loaded first, the script in header will dispatch an event to re-render mermaid, it's works too.
+  initMermaid(localStorage.getItem("dark") === "true");
+</script>
+
+  <!---->
+  
+  <!---->
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://blog.pwll.dev/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://blog.pwll.dev/apple-touch-icon.png" />
+
+  <!-- Feeds -->
+  
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https:&#x2F;&#x2F;blog.pwll.dev&#x2F;2026-11-26&#x2F;" />
+</head>
+
+  <body class="text-black duration-200 ease-out dark:text-white">
+    <header
+  class="header fixed top-0 z-40 mx-auto min-h-[3.5rem] w-full"
+>
+  <div class="mx-auto w-full max-w-4xl p-3 lg:flex lg:justify-between">
+    <div class="flex justify-between">
+      <div class="flex items-center">
+        <a class="text-2xl font-semibold" href="https://blog.pwll.dev">Powell Blog</a>
+        <div
+          class="btn-dark ml-4 h-6 w-6 shrink-0 cursor-pointer text-[0] [background:url(./icons/theme.svg)_left_center/cover_no-repeat] dark:invert dark:[background-position:right]"
+          role="button"
+          aria-label="Dark"
+        ></div>
+      </div>
+      
+      <div
+        class="btn-menu relative z-50 flex h-8 w-8 shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        role="button"
+        aria-label="Menu"
+      ></div>
+      
+    </div>
+    <script>
+      // base
+      const htmlClass = document.documentElement.classList;
+      setTimeout(() => {
+        htmlClass.remove("not-ready");
+      }, 10);
+
+      // mobile menu
+      const btnMenu = document.querySelector(".btn-menu");
+      btnMenu?.addEventListener("click", () => {
+        htmlClass.toggle("open");
+      });
+
+      // dark theme
+      const setDark = (isDark) => {
+        if (isDark) {
+          document.body.dispatchEvent(new CustomEvent("set-theme", { detail: "dark" }));
+          htmlClass.add("dark");
+        } else {
+          document.body.dispatchEvent(new CustomEvent("set-theme", { detail: "light" }));
+          htmlClass.remove("dark");
+        }
+        localStorage.setItem("dark", isDark);
+      };
+
+      // init
+      const darkScheme = window.matchMedia("(prefers-color-scheme: dark)");
+      if (htmlClass.contains("dark")) {
+        setDark(true);
+      } else {
+        const darkVal = localStorage.getItem("dark");
+        setDark(darkVal ? darkVal === "true" : darkScheme.matches);
+      }
+
+      // listen system
+      darkScheme.addEventListener("change", (event) => {
+        setDark(event.matches);
+      });
+
+      // manual switch
+      const btnDark = document.querySelector(".btn-dark");
+      btnDark.addEventListener("click", () => {
+        setDark(localStorage.getItem("dark") !== "true");
+      });
+    </script>
+    
+    <nav class="flex w-full items-center lg:w-auto">
+      <ul
+        class="nav-wrapper flex w-full flex-col py-2 lg:w-auto lg:flex-row lg:self-center lg:py-0"
+      >
+        
+        <li>
+          <a
+            class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+            href="https://blog.pwll.dev/category"
+            >category</a
+          >
+        </li>
+        
+        <li>
+          <a
+            class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+            href="https://blog.pwll.dev/tags"
+            >tags</a
+          >
+        </li>
+        
+      </ul>
+    </nav>
+    
+  </div>
+</header>
+
+
+    <main
+      class="prose prose-neutral relative mx-auto min-h-[calc(100%-9rem)] max-w-3xl break-words px-4 pb-16 pt-32 dark:prose-invert"
+    >
+      
+<article>
+  <header class="mb-16">
+    <h1 class="!my-0 pb-2.5">カレー粉で作るチキンビリヤニ</h1>
+    <div class="text-sm antialiased opacity-60">
+  
+  <time>post: 2026-11-26</time>
+  
+  
+  <!-- 
+  <span class="mx-1">&middot;</span>
+  <span>5min</span>
+   -->
+  <!---->
+  
+  <!---->
+  <!-- 
+  <span class="mx-1">&middot;</span>
+  <span>powell</span>
+   -->
+</div>
+
+  </header>
+
+  
+
+  <!-- TOC -->
+  <!---->
+<div class="block-bg mb-12 flex rounded-lg p-2 text-lg">
+  <details>
+    <summary class="cursor-pointer py-1 pl-4">
+      <span>目次</span>
+    </summary>
+    <div class="px-2">
+      <ul>
+        
+        <li>
+          <a class="no-underline hover:underline" href="https://blog.pwll.dev/2026-11-26/#材料"
+            >材料</a
+          >
+          
+        </li>
+        
+        <li>
+          <a class="no-underline hover:underline" href="https://blog.pwll.dev/2026-11-26/#1．鶏肉を漬ける"
+            >1．鶏肉を漬ける</a
+          >
+          
+        </li>
+        
+        <li>
+          <a class="no-underline hover:underline" href="https://blog.pwll.dev/2026-11-26/#2．バスマティライスを半茹でにする"
+            >2．バスマティライスを半茹でにする</a
+          >
+          
+        </li>
+        
+        <li>
+          <a class="no-underline hover:underline" href="https://blog.pwll.dev/2026-11-26/#3．チキンのソースを作る"
+            >3．チキンのソースを作る</a
+          >
+          
+        </li>
+        
+        <li>
+          <a class="no-underline hover:underline" href="https://blog.pwll.dev/2026-11-26/#4．米を重ねる"
+            >4．米を重ねる</a
+          >
+          
+        </li>
+        
+        <li>
+          <a class="no-underline hover:underline" href="https://blog.pwll.dev/2026-11-26/#5．蒸す"
+            >5．蒸す</a
+          >
+          
+        </li>
+        
+        <li>
+          <a class="no-underline hover:underline" href="https://blog.pwll.dev/2026-11-26/#6．仕上げ"
+            >6．仕上げ</a
+          >
+          
+        </li>
+        
+        <li>
+          <a class="no-underline hover:underline" href="https://blog.pwll.dev/2026-11-26/#AI_Disclosure"
+            >AI Disclosure</a
+          >
+          
+        </li>
+        
+      </ul>
+    </div>
+  </details>
+</div>
+
+<!---->
+
+  <!-- Content -->
+  <section><h2 id="材料">材料</h2>
+<p>2〜3人分です．</p>
+<ul>
+<li>バスマティライス：1.5合程度</li>
+<li>鶏もも肉：300g</li>
+<li>玉ねぎ：1個</li>
+<li>プレーンヨーグルト：100g</li>
+<li>トマトペースト：大さじ1</li>
+<li>にんにく：1片</li>
+<li>しょうが：1片</li>
+<li>カレー粉：大さじ1.5</li>
+<li>クミンシード：小さじ1</li>
+<li>塩：小さじ1程度</li>
+<li>油：大さじ2</li>
+</ul>
+<p>あれば追加します．</p>
+<ul>
+<li>ガラムマサラ：小さじ1/2</li>
+<li>バター：少量</li>
+<li>レモン汁：少量</li>
+<li>パクチー</li>
+<li>フライドオニオン</li>
+</ul>
+<h2 id="1．鶏肉を漬ける">1．鶏肉を漬ける</h2>
+<p>鶏もも肉を一口大に切り，以下を混ぜます．</p>
+<ul>
+<li>ヨーグルト：100g</li>
+<li>カレー粉：大さじ1</li>
+<li>すりおろしにんにく：1片分</li>
+<li>すりおろししょうが：1片分</li>
+<li>塩：小さじ1/2</li>
+</ul>
+<p>できれば30分ほど置きます．時間がなければ，すぐ調理しても大丈夫です．</p>
+<h2 id="2．バスマティライスを半茹でにする">2．バスマティライスを半茹でにする</h2>
+<p>バスマティライスを2〜3回軽くすすぎ，20〜30分ほど浸水します．</p>
+<p>鍋にたっぷりのお湯を沸かし，塩を少量加えます．水を切ったバスマティライスを入れ，5〜7分程度茹でます．</p>
+<p>完全には火を通さず，外側は柔らかいものの中心に少し硬さが残る，7〜8割程度の状態でザルに上げます．</p>
+<h2 id="3．チキンのソースを作る">3．チキンのソースを作る</h2>
+<p>フライパンまたは鍋に油を入れ，クミンシード小さじ1を加えます．</p>
+<p>弱〜中火で20〜30秒ほど加熱し，香りが立ったら薄切りにした玉ねぎを加えます．</p>
+<p>玉ねぎがしっかり茶色くなるまで炒めます．</p>
+<p>トマトペースト大さじ1と，残りのカレー粉大さじ1/2を加えて軽く炒めます．</p>
+<p>漬けておいた鶏肉をマリネ液ごと加え，中火で5〜8分程度加熱します．</p>
+<p>水分が足りない場合は，水を50mL程度から少しずつ加えます．</p>
+<p>この段階では，スープ状にはせず，</p>
+<ul>
+<li>鶏肉に濃いソースが絡んでいる</li>
+<li>鍋底に少し水分が残っている</li>
+<li>フライパンを傾けても液体が大量に流れない</li>
+</ul>
+<p>くらいを目安にします．</p>
+<h2 id="4．米を重ねる">4．米を重ねる</h2>
+<p>チキンの上に，半茹でしたバスマティライスを均一に載せます．</p>
+<p>この段階では混ぜません．</p>
+<pre data-lang="text" class="language-text "><code class="language-text" data-lang="text">バスマティライス
+----------------
+チキン＋玉ねぎ＋ソース
+</code></pre>
+<p>あれば，米の上にガラムマサラ，バター，パクチー，フライドオニオンなどを散らします．</p>
+<h2 id="5．蒸す">5．蒸す</h2>
+<p>蓋つきの鍋なら，そのまま蓋をします．</p>
+<p>フライパンに蓋がない場合は，アルミホイルで全体をぴったり覆い，縁を折り込んで蒸気が逃げにくい状態にします．</p>
+<p>弱火で10〜15分加熱します．</p>
+<p>その後，火を止めて蓋またはアルミホイルを開けずに10分蒸らします．</p>
+<p>焦げそうな場合は，火をかなり弱くするか，フライパンの下に別のフライパンを重ねて加熱します．</p>
+<h2 id="6．仕上げ">6．仕上げ</h2>
+<p>蓋を開け，底から大きくすくうように軽く混ぜます．</p>
+<p>完全に均一には混ぜず，白い米，黄色い米，ソースの染みた米が少しずつ混ざっている状態にすると，ビリヤニらしく仕上がります．</p>
+<p>仕上げにレモン汁を少しかけてもおいしいです．</p>
+<h2 id="AI_Disclosure">AI Disclosure</h2>
+<p>このレシピは ChatGPT 5.6 Sol を用いて作成しました．</p>
+</section>
+
+  <hr />
+
+  <!-- Post Taxonomies -->
+  
+<footer class="mt-12 flex flex-col">
+  <!---->
+  <!---->
+  <!---->
+  <!---->
+  
+  <div class="mb-2 flex flex-wrap">
+    <span class="block-bg mb-1.5 mr-1.5 rounded-lg px-5 py-1.5">Category </span>
+    
+    <a
+      class="block-bg block-hover mb-1.5 mr-1.5 rounded-lg px-5 py-1.5 no-underline"
+      href="https://blog.pwll.dev/category/レシピ/"
+      >レシピ</a
+    >
+    
+  </div>
+  
+</footer>
+
+<!---->
+
+  <!-- Post Nav -->
+  
+<nav class="block-bg mt-12 flex rounded-lg text-lg">
+  
+  <a
+    class="block-hover-mask flex w-1/2 items-center rounded-l-md p-6 pr-3 font-semibold no-underline"
+    href="https:&#x2F;&#x2F;blog.pwll.dev&#x2F;zenn-backblaze-restic&#x2F;"
+    ><span class="mr-1.5">←</span><span>Backblaze B2 + restic で PC のバックアップ</span></a
+  >
+  <!---->
+  
+</nav>
+
+<!---->
+
+  <!-- Comment -->
+  <!---->
+  <!---->
+<!---->
+  
+</article>
+
+    </main>
+
+    <footer class="mx-auto flex max-w-3xl flex-wrap items-center px-8 py-4 text-sm opacity-60">
+  <div class="mr-auto basis-full lg:basis-1/2">
+    &copy; 2022 -  2026
+    <a class="link" href="https://blog.pwll.dev"
+      >powell</a
+    >
+    
+  </div>
+  <div class="flex basis-full lg:basis-1/2 lg:justify-end">
+    <a class="link mr-6 lg:ml-6" href="https://www.getzola.org/" rel="noopener" target="_blank"
+      >Powered by Zola</a
+    >
+    <a class="link" href="https://github.com/st1020/kita" rel="noopener" target="_blank">✎ Kita</a>
+  </div>
+</footer>
+
+  </body>
+</html>
